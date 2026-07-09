@@ -77,7 +77,7 @@ G11=#6c6c6c #242
 G12=#767676 #243
 
 FG="$G10"
-BG="$G04"
+BG=$(tmux_get '@tmux_power_bg' "$G04")
 
 # Status options
 tmux_set status-interval 1
@@ -150,10 +150,10 @@ tmux_set status-justify centre
 tmux_set window-status-current-statys "fg=$TC,bg=$BG"
 
 # Pane border
-tmux_set pane-border-style "fg=$G07,bg=default"
+tmux_set pane-border-style "fg=#444444,bg=#262833"
 
 # Active pane border
-tmux_set pane-active-border-style "fg=$TC,bg=$BG"
+tmux_set pane-active-border-style "fg=#9370db,bg=#282a35"
 
 # Pane number indicator
 tmux_set display-panes-colour "$G07"
