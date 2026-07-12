@@ -30,6 +30,7 @@ date_icon="$(tmux_get '@tmux_power_date_icon' '')"
 show_upload_speed="$(tmux_get @tmux_power_show_upload_speed false)"
 show_download_speed="$(tmux_get @tmux_power_show_download_speed false)"
 show_gcalcli="$(tmux_get @tmux_power_show_gcalcli false)"
+activity_bar="$(tmux_get @tmux_power_activity_bar '')"
 prefix_highlight_pos=$(tmux_get @tmux_power_prefix_highlight_pos)
 # short for Theme-Colour
 TC=$(tmux_get '@tmux_power_theme' 'gold')
@@ -119,16 +120,20 @@ tmux_set status-right-bg "$G04"
 tmux_set status-right-fg "G12"
 tmux_set status-right-length 150
 
-RS="#[fg=$TC,bg=$G06] $time_icon %T #[fg=$TC,bg=$G06]$left_arrow_icon#[fg=$G04,bg=$TC] $date_icon %F "
-if "$show_download_speed"; then
-    RS="#[fg=$G06,bg=$BG]$left_arrow_icon#[fg=$TC,bg=$G05] $download_speed_icon#{download_speed} #[fg=$G06,bg=$G05]$left_arrow_icon$RS"
+if [[ -n "$activity_bar" && -x "$activity_bar" ]]; then
+    RS="#($activity_bar)"
 else
-    RS="#[fg=$G06,bg=$G05]$left_arrow_icon$RS"
-fi
+    RS="#[fg=$TC,bg=$G06] $time_icon %T #[fg=$TC,bg=$G06]$left_arrow_icon#[fg=$G04,bg=$TC] $date_icon %F "
+    if "$show_download_speed"; then
+        RS="#[fg=$G06,bg=$BG]$left_arrow_icon#[fg=$TC,bg=$G05] $download_speed_icon#{download_speed} #[fg=$G06,bg=$G05]$left_arrow_icon$RS"
+    else
+        RS="#[fg=$G06,bg=$G05]$left_arrow_icon$RS"
+    fi
 
-# Varied updates
-if "$show_gcalcli"; then
-    RS="#[fg=$G05,bg=$BG]$left_arrow_icon#[fg=$TC,bg=$G05] $date_icon #($TMUX_PLUGIN_MANAGER_PATH/tmux-power/gcal.sh)#[fg=$G06,bg=$G05]$RS"
+    # Varied updates
+    if "$show_gcalcli"; then
+        RS="#[fg=$G05,bg=$BG]$left_arrow_icon#[fg=$TC,bg=$G05] $date_icon #($TMUX_PLUGIN_MANAGER_PATH/tmux-power/gcal.sh)#[fg=$G06,bg=$G05]$RS"
+    fi
 fi
 
 if [[ $prefix_highlight_pos == 'R' || $prefix_highlight_pos == 'LR' ]]; then
