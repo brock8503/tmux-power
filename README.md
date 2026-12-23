@@ -83,6 +83,8 @@ set -g @tmux_power_right_arrow_icon '>'
 ```tmux
 set -g @tmux_power_show_upload_speed true
 set -g @tmux_power_show_download_speed true
+# Seconds between status bar redraws (default: 1)
+set -g @tmux_power_status_interval 5
 ```
 
 **[tmux-prefix-highlight](https://github.com/tmux-plugins/tmux-prefix-highlight)**

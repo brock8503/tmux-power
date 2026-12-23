@@ -81,7 +81,7 @@ FG="$G10"
 BG=$(tmux_get '@tmux_power_bg' "$G04")
 
 # Status options
-tmux_set status-interval 1
+tmux_set status-interval "$(tmux_get @tmux_power_status_interval 1)"
 tmux_set status on
 
 # Basic status bar colors
